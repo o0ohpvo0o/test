@@ -1,4 +1,4 @@
 {
-  "telegram_bot": "https://t.me/license_activ_bot",
-  "telegram_channel": "https://t.me/you_are_eligible_for_the_airdrop",
+  "telegram_bot": "https://t.me/saga_mother_bot",
+  "api_url": "https://saga-license-api.saga-license-cloud.workers.dev/verify#"
 }
