@@ -1,0 +1,1220 @@
+{
+  "schema": 1,
+  "revision": 2026122901,
+  "published_utc": "2026-12-29T03:39:54.327Z",
+  "rules": [
+    {
+      "id": 2,
+      "name": "Office365",
+      "file": "office365.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "mail.protection.outlook.com"
+      ],
+      "role": "MailboxHost",
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/enterprise/external-domain-name-system-records?view=o365-worldwide"
+      ],
+      "note": "Exchange Online inbound infrastructure; does not identify which reseller sold the service."
+    },
+    {
+      "id": 3,
+      "name": "Gmail",
+      "file": "gmail.txt",
+      "domains": [
+        "gmail.com",
+        "googlemail.com"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://support.google.com/a/answer/174125?hl=en"
+      ],
+      "note": "Consumer aliases retained from existing configuration; custom Google-hosted domains use the separate Workspace bucket."
+    },
+    {
+      "id": 10,
+      "name": "qq",
+      "file": "qq.txt",
+      "domains": [
+        "qq.com"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://open.work.weixin.qq.com/help2/pc/15333?person_id=1"
+      ],
+      "note": "Consumer qq.com exact domain retained. Tencent Exmail custom domains are identified separately; arbitrary qq.com MX suffix is not used."
+    },
+    {
+      "id": 11,
+      "name": "netease_qiye",
+      "file": "netease_qiye.txt",
+      "domains": [],
+      "mx_exact": [
+        "hzmx01.mxmail.netease.com",
+        "hzmx02.mxmail.netease.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://qiye.163.com/doc/%E5%A6%82%E4%BD%95%E8%BF%9B%E8%A1%8CDNS%E8%AE%BE%E7%BD%AE.pdf"
+      ],
+      "note": "Other qiye163mx01/02.mxmail.netease.com are indexed in third-party pages; not included as exact verified in this pass. The dedicated namespace mxmail.netease.com may be a reasonable broader suffix if curator explicitly accepts that scope."
+    },
+    {
+      "id": 12,
+      "name": "netease",
+      "file": "netease.txt",
+      "domains": [
+        "163.com",
+        "126.com",
+        "yeah.net"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://help.mail.163.com/faqDetail.do?code=d7a5dc8471cd0c0e8b4b8f4f8e49998b374173cfe9171305fa1ce630d7f67ac2a6e4653463408f93"
+      ],
+      "note": "Exact consumer domains only. Do not use suffix163.com for arbitrary business domains or sending SPF."
+    },
+    {
+      "id": 13,
+      "name": "263",
+      "file": "263.txt",
+      "domains": [],
+      "mx_exact": [
+        "mxwcom.263xmail.com",
+        "mxcom.263xmail.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.263.net/success/mail/move/20150907/857.html"
+      ],
+      "note": "Historical official page; coverage intentionally limited to documented hosts. No generic 263 substring."
+    },
+    {
+      "id": 14,
+      "name": "aliyun",
+      "file": "aliyun.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.qiye.aliyun.com",
+        "mx2.qiye.aliyun.com",
+        "mx3.qiye.aliyun.com",
+        "mxn.mxhichina.com",
+        "mxw.mxhichina.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://help.aliyun.com/en/document_detail/36710.html"
+      ],
+      "note": "Do not match generic aliyun.com or hichina DNS/hosting as proof of receiving mail."
+    },
+    {
+      "id": 15,
+      "name": "sina",
+      "file": "sina.txt",
+      "domains": [
+        "sina.com",
+        "sina.cn",
+        "2008.sina.com",
+        "51uc.com",
+        "vip.sina.com"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://mail.sina.com.cn/service_license.html"
+      ],
+      "note": "Exact domain aliases only; no guessed custom-domain infrastructure."
+    },
+    {
+      "id": 18,
+      "name": "NameCheap",
+      "file": "namecheap.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.privateemail.com",
+        "mx2.privateemail.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://namecheap.com/support/knowledgebase/article.aspx/1340/2176/how-to-set-up-dns-records-for-namecheap-private-email-using-private-email-mail-servers"
+      ],
+      "note": "Identifies Private Email infrastructure, not every mail product sold by Namecheap."
+    },
+    {
+      "id": 19,
+      "name": "networksolutions",
+      "file": "networksolutions.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.netsolmail.net",
+        "mx.myregisteredsite.com",
+        "mx001.netsol.xion.oxcs.net",
+        "mx002.netsol.xion.oxcs.net",
+        "mx003.netsol.xion.oxcs.net",
+        "mx004.netsol.xion.oxcs.net"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://networksolutions.com/help/article/what-are-my-email-dns-settings",
+        "https://networksolutions.com/help/article/cloud-mail-dns-settings"
+      ],
+      "note": "The same Cloud Mail page distinguishes web.com and register.com hosts; do not use broad oxcs.net suffix."
+    },
+    {
+      "id": 20,
+      "name": "hinet",
+      "file": "hinet.txt",
+      "domains": [
+        "ms1.hinet.net",
+        "ms2.hinet.net",
+        "ms3.hinet.net",
+        "ms4.hinet.net",
+        "ms5.hinet.net",
+        "ms6.hinet.net",
+        "ms7.hinet.net",
+        "ms8.hinet.net",
+        "ms9.hinet.net",
+        "ms10.hinet.net",
+        "ms11.hinet.net",
+        "ms12.hinet.net",
+        "ms13.hinet.net",
+        "ms14.hinet.net",
+        "ms15.hinet.net",
+        "ms16.hinet.net",
+        "ms17.hinet.net",
+        "ms18.hinet.net",
+        "ms19.hinet.net",
+        "ms20.hinet.net",
+        "ms21.hinet.net",
+        "ms22.hinet.net",
+        "ms23.hinet.net",
+        "ms24.hinet.net",
+        "ms25.hinet.net",
+        "ms26.hinet.net",
+        "ms27.hinet.net",
+        "ms28.hinet.net",
+        "ms29.hinet.net",
+        "ms30.hinet.net",
+        "ms31.hinet.net",
+        "ms32.hinet.net",
+        "ms33.hinet.net",
+        "ms34.hinet.net",
+        "ms35.hinet.net",
+        "ms36.hinet.net",
+        "ms37.hinet.net",
+        "ms38.hinet.net",
+        "ms39.hinet.net",
+        "ms40.hinet.net",
+        "ms41.hinet.net",
+        "ms42.hinet.net",
+        "ms43.hinet.net",
+        "ms44.hinet.net",
+        "ms45.hinet.net",
+        "ms46.hinet.net",
+        "ms47.hinet.net",
+        "ms48.hinet.net",
+        "ms49.hinet.net",
+        "ms50.hinet.net",
+        "ms51.hinet.net",
+        "ms52.hinet.net",
+        "ms53.hinet.net",
+        "ms54.hinet.net",
+        "ms55.hinet.net",
+        "ms56.hinet.net",
+        "ms57.hinet.net",
+        "ms58.hinet.net",
+        "ms59.hinet.net",
+        "ms60.hinet.net",
+        "ms61.hinet.net",
+        "ms62.hinet.net",
+        "ms63.hinet.net",
+        "ms64.hinet.net",
+        "ms65.hinet.net",
+        "ms66.hinet.net",
+        "ms67.hinet.net",
+        "ms68.hinet.net",
+        "ms69.hinet.net",
+        "ms70.hinet.net",
+        "ms71.hinet.net",
+        "ms72.hinet.net",
+        "ms73.hinet.net",
+        "ms74.hinet.net",
+        "ms75.hinet.net",
+        "ms76.hinet.net",
+        "ms77.hinet.net",
+        "ms78.hinet.net",
+        "ms79.hinet.net",
+        "ms80.hinet.net",
+        "ms81.hinet.net",
+        "ms82.hinet.net",
+        "msa.hinet.net",
+        "umail.hinet.net"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://lib.webmail.hinet.net/statement/F-soft-1.htm"
+      ],
+      "note": "Do not infer all hinet.net subdomains or all MXhinet.net belong to consumer mailbox. hiMail mentioned as separate site so omitted here."
+    },
+    {
+      "id": 21,
+      "name": "hibox",
+      "file": "hibox.txt",
+      "domains": [
+        "hibox.biz"
+      ],
+      "mx_exact": [
+        "mailfilter.hibox.biz"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://w3.hibox.hinet.net/iwc_static/c11n/allDomain/layout/login/en-us/QA_support.html"
+      ],
+      "note": "Other official technical page indexed mailfilter.hibox.hinet.net but fetch returned403; that target is not included."
+    },
+    {
+      "id": 22,
+      "name": "hiworks",
+      "file": "hiworks.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.hiworks.com",
+        "mx2.hiworks.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://biz-solution.hiworks.com/faq/detail/3700/7600"
+      ],
+      "note": "Legacy mailapp.hiworks.co.kr appears in third-party sources; not verified in read official current page, exclude."
+    },
+    {
+      "id": 26,
+      "name": "1and1 & ionos",
+      "file": "1and1&ionos.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx00.ionos.com",
+        "mx01.ionos.com",
+        "mx00.1and1.com",
+        "mx01.1and1.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.ionos.com/help/email/troubleshooting-mail-basic-mail-business/adjusting-mx-records-for-receiving-email-via-ionos-mail-servers/"
+      ],
+      "note": "Only .com region verified; do not invent .de/.co.uk variants."
+    },
+    {
+      "id": 28,
+      "name": "yandex",
+      "file": "yandex.txt",
+      "domains": [
+        "yandex.ru",
+        "yandex.com",
+        "yandex.ua",
+        "yandex.kz"
+      ],
+      "mx_exact": [
+        "mx.yandex.net"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://yandex.com/support/yandex-360/business/admin/en/domains/dns/mx"
+      ],
+      "note": "Consumer aliases retained; documented custom-domain receiving target only."
+    },
+    {
+      "id": 40,
+      "name": "kasserver",
+      "file": "kasserver.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "kasserver.com"
+      ],
+      "role": "MailboxHost",
+      "sources": [
+        "https://all-inkl.com/en/support/tutorials/kas/tools/dns-tools/how-to-change-the-a-record-of-a-domain_241.html"
+      ],
+      "note": "Shared ALL-INKL incoming platform; customer-domain MX without this suffix cannot be attributed by this rule."
+    },
+    {
+      "id": 42,
+      "name": "register.it",
+      "file": "register.it.txt",
+      "domains": [],
+      "mx_exact": [
+        "mail.register.it"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://register.it/assistenza/cambiare-dns"
+      ],
+      "note": "Do not infer Microsoft 365 customers or unrelated register.com from registrar ownership."
+    },
+    {
+      "id": 43,
+      "name": "register.com",
+      "file": "register.com.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx001.register.xion.oxcs.net",
+        "mx002.register.xion.oxcs.net",
+        "mx003.register.xion.oxcs.net",
+        "mx004.register.xion.oxcs.net"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://networksolutions.com/help/article/cloud-mail-dns-settings"
+      ],
+      "note": "Legacy mx07.register.com only seen in third-party search result; NOT qualified or added."
+    },
+    {
+      "id": 50,
+      "name": "mail.com",
+      "file": "mail.com.txt",
+      "domains": [
+        "mail.com",
+        "usa.com",
+        "accountant.com",
+        "activist.com",
+        "adexec.com",
+        "alumni.com",
+        "archaeologist.com",
+        "bartender.net",
+        "chef.net",
+        "chemist.com",
+        "collector.org",
+        "columnist.com",
+        "comic.com",
+        "hairdresser.net",
+        "consultant.com",
+        "contractor.net",
+        "counsellor.com",
+        "diplomats.com",
+        "dr.com",
+        "engineer.com",
+        "financier.com",
+        "fireman.net",
+        "gardener.com",
+        "geologist.com",
+        "graphic-designer.com",
+        "graduate.org",
+        "legislator.com",
+        "lobbyist.com",
+        "minister.com",
+        "musician.org",
+        "optician.com",
+        "orthodontist.net",
+        "pediatrician.com",
+        "photographer.net",
+        "physicist.net",
+        "politician.com",
+        "priest.com",
+        "programmer.net",
+        "registerednurses.com",
+        "repairman.com",
+        "secretary.net",
+        "socialworker.net",
+        "sociologist.com",
+        "songwriter.net",
+        "teachers.org",
+        "techie.com",
+        "technologist.com",
+        "therapist.net",
+        "publicist.com",
+        "realtyagent.com",
+        "artlover.com",
+        "bikerider.com",
+        "birdlover.com",
+        "kittymail.com",
+        "lovecat.com",
+        "marchmail.com",
+        "boardermail.com",
+        "brew-master.com",
+        "catlover.com",
+        "clubmember.org",
+        "nonpartisan.com",
+        "petlover.com",
+        "doglover.com",
+        "greenmail.net",
+        "hackermail.com",
+        "theplate.com",
+        "africamail.com",
+        "australiamail.com",
+        "berlin.com",
+        "brazilmail.com",
+        "chinamail.com",
+        "dublin.com",
+        "dutchmail.com",
+        "englandmail.com",
+        "europe.com",
+        "arcticmail.com",
+        "europemail.com",
+        "germanymail.com",
+        "irelandmail.com",
+        "israelmail.com",
+        "italymail.com",
+        "koreamail.com",
+        "mexicomail.com",
+        "moscowmail.com",
+        "munich.com",
+        "asia.com",
+        "polandmail.com",
+        "safrica.com",
+        "scotlandmail.com",
+        "spainmail.com",
+        "swedenmail.com",
+        "swissmail.com",
+        "torontomail.com"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.mail.com/mail/domains/"
+      ],
+      "note": "Only exact consumer aliases explicitly listed on mail.com's official domain page. No arbitrary substring inference."
+    },
+    {
+      "id": 61,
+      "name": "fusemail",
+      "file": "fusemail.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "mailanyone.net",
+        "mx25.net"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://helpdesk.vipre.com/hc/en-us/articles/115001720948-MX-records-and-IP-ranges-for-VIPRE-Email-Security",
+        "https://success.vipre.com/email-cloud-basics/email-security-cloud-update-mx-records",
+        "https://success.vipre.com/email-security-cloud-release-notes/email-cloud-migration"
+      ],
+      "note": "Gateway/hosted infrastructure brand only; do not promise backend mailbox provider."
+    },
+    {
+      "id": 63,
+      "name": "barracuda",
+      "file": "barracuda.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "ess.barracudanetworks.com"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://documentation.campus.barracuda.com/wiki/display/BSFv51/How+to+Set+Up+Your+Cloud+Protection+Layer",
+        "https://documentation.campus.barracuda.com/wiki/spaces/EGD/pages/2851259"
+      ],
+      "note": "Regional ess.au/de/uk families were not validated by an inbound-specific target in fetched pages; do not silently invent them. MX may be low-priority verification record alongside genuine delivery MX."
+    },
+    {
+      "id": 65,
+      "name": "proofpoint",
+      "file": "proofpoint.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "ppe-hosted.com",
+        "pphosted.com"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://proofpoint.com/sites/default/files/getting_started_guide_us1-011117-cm.pdf",
+        "https://proofpoint.com/sites/default/files/getting_started_guide_eu1-cm.pdf"
+      ],
+      "note": "Existing pphosted.com remains enterprise rule; this addition is Essentials gateway only. Docs older, do not hardcode current regional availability from PDFs."
+    },
+    {
+      "id": 68,
+      "name": "zoho",
+      "file": "zoho.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx.zoho.com",
+        "mx2.zoho.com",
+        "mx3.zoho.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.zoho.com/mail/help/adminconsole/configure-email-delivery.html"
+      ],
+      "note": "US data-center targets verified. Other regional target values are not guessed."
+    },
+    {
+      "id": 70,
+      "name": "one.com",
+      "file": "one.com.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "mx.one.com",
+        "mx.service.one"
+      ],
+      "role": "MailboxHost",
+      "sources": [
+        "https://help.one.com/hc/en-us/articles/17038200070545"
+      ],
+      "note": "Cluster name is domain-specific; do not assume all one.com mail DNS uses one exact host."
+    },
+    {
+      "id": 75,
+      "name": "Mimecast",
+      "file": "mimecast.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "mimecast.com",
+        "mimecast.co.za",
+        "mimecast-offshore.com"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://mimecastsupport.zendesk.com/hc/en-us/articles/34000417366675-Account-Settings-Mimecast-Gateway-Configuration"
+      ],
+      "note": "Gateway not definitive backend; exact inbound host list can be used if schema supports ExactMx."
+    },
+    {
+      "id": 80,
+      "name": "fastmail",
+      "file": "fastmail.txt",
+      "domains": [
+        "fastmail.com"
+      ],
+      "mx_exact": [
+        "in1-smtp.messagingengine.com",
+        "in2-smtp.messagingengine.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.fastmail.com/help/articles/1500000277962/"
+      ],
+      "note": "Only documented receiving targets; not arbitrary messagingengine.com substring."
+    },
+    {
+      "id": 81,
+      "name": "locaweb",
+      "file": "locaweb.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx.a.locaweb.com.br",
+        "mx.b.locaweb.com.br",
+        "mx.core.locaweb.com.br",
+        "mx.jk.locaweb.com.br"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://locaweb.com.br/ajuda/wiki/como-configurar-o-mx-exchange",
+        "https://locaweb.com.br/ajuda/wiki/como-configurar-o-mx-e-mail-locaweb"
+      ],
+      "note": "Standard and Exchange product values verified; not an exhaustive regional/product list."
+    },
+    {
+      "id": 82,
+      "name": "hostinger",
+      "file": "hostinger.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.hostinger.com",
+        "mx2.hostinger.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://hostinger.com/support/8671319-set-up-a-domain-for-hostinger-email-manually"
+      ],
+      "note": "Titan mail uses different infrastructure and must retain its own category."
+    },
+    {
+      "id": 84,
+      "name": "dreamhost",
+      "file": "dreamhost.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.dreamhost.com",
+        "mx2.dreamhost.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://help.dreamhost.com/hc/en-us/articles/215035818-Locating-your-DreamHost-email-DNS-records"
+      ],
+      "note": "With filtering enabled it lists mx1.mailchannels.net and mx2.mailchannels.net; shared MailChannels cannot prove DreamHost backend, so omit these from DreamHost rule."
+    },
+    {
+      "id": 92,
+      "name": "Combell",
+      "file": "combell.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx.mailprotect.be",
+        "mx.backup.mailprotect.be"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://combell.com/en/help/kb/what-is-our-standard-dns"
+      ],
+      "note": "Shared/resold infrastructure may identify Combell mail platform, not contracting reseller."
+    },
+    {
+      "id": 95,
+      "name": "spamexperts",
+      "file": "spamexperts.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "mx.spamexperts.com",
+        "fallbackmx.spamexperts.eu",
+        "lastmx.spamexperts.net"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://documentation.n-able.com/spamexperts/userguide/email/Content/Integration/addons.htm"
+      ],
+      "note": "Custom branding/local-cloud MX won't be identifiable by these global hostnames."
+    },
+    {
+      "id": 96,
+      "name": "HornetSecurity(Antispam)",
+      "file": "HornetSecurity(Antispam).txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "hornetsecurity.com",
+        "antispameurope.com"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://www.hornetsecurity.com/en/onboarding-information/",
+        "https://support.hornetsecurity.com/hc/en-us/articles/360012192677-Required-SSL-TLS-Information-for-Business-Partners"
+      ],
+      "note": "Current North American page sends users to control panel for targets; no new regional guessed patterns."
+    },
+    {
+      "id": 103,
+      "name": "SendGrid",
+      "file": "SendGrid.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx.sendgrid.net"
+      ],
+      "mx_suffixes": [],
+      "role": "InboundService",
+      "sources": [
+        "https://twilio.com/docs/sendgrid/for-developers/parsing-email/setting-up-the-inbound-parse-webhook"
+      ],
+      "note": "Inbound webhook processing, not IMAP mailbox hosting. Never infer receiving host from SendGrid sender-authentication SPF/DKIM."
+    },
+    {
+      "id": 104,
+      "name": "Forcepoint",
+      "file": "Forcepoint.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "in.mailcontrol.com"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://help.forcepoint.com/emailsec/en-us/on-prem/8.5.x/admin_guide/guid-d08eda86-a758-4c81-a36e-ab00db49d871.html",
+        "https://help.forcepoint.com/emailsec/en-us/cloud/getting_started/7e69317e-f777-44cd-80e4-b83699233d97.html"
+      ],
+      "note": "Do not classify outbound smarthost cluster.mailcontrol.com from SPF."
+    },
+    {
+      "id": 105,
+      "name": "AmazonAWS",
+      "file": "AmazonAWS.txt",
+      "domains": [],
+      "mx_exact": [
+        "inbound-smtp.us-east-1.amazonaws.com",
+        "inbound-smtp.us-east-2.amazonaws.com",
+        "inbound-smtp.us-west-1.amazonaws.com",
+        "inbound-smtp.us-west-2.amazonaws.com",
+        "inbound-smtp.af-south-1.amazonaws.com",
+        "inbound-smtp.ap-southeast-3.amazonaws.com",
+        "inbound-smtp.ap-south-1.amazonaws.com",
+        "inbound-smtp.ap-northeast-3.amazonaws.com",
+        "inbound-smtp.ap-northeast-2.amazonaws.com",
+        "inbound-smtp.ap-southeast-1.amazonaws.com",
+        "inbound-smtp.ap-southeast-2.amazonaws.com",
+        "inbound-smtp.ap-northeast-1.amazonaws.com",
+        "inbound-smtp.ca-central-1.amazonaws.com",
+        "inbound-smtp.eu-central-1.amazonaws.com",
+        "inbound-smtp.eu-west-1.amazonaws.com",
+        "inbound-smtp.eu-west-2.amazonaws.com",
+        "inbound-smtp.eu-south-1.amazonaws.com",
+        "inbound-smtp.eu-west-3.amazonaws.com",
+        "inbound-smtp.eu-north-1.amazonaws.com",
+        "inbound-smtp.il-central-1.amazonaws.com",
+        "inbound-smtp.me-south-1.amazonaws.com",
+        "inbound-smtp.sa-east-1.amazonaws.com"
+      ],
+      "mx_suffixes": [],
+      "role": "InboundService",
+      "sources": [
+        "https://docs.aws.amazon.com/general/latest/gr/ses.html",
+        "https://docs.aws.amazon.com/ses/latest/dg/receiving-email-mx-record.html"
+      ],
+      "note": "Do not use broad amazonaws.com/amazonses.com. Exclude feedback-smtp.<region>.amazonses.com bounce-MAIL-FROM MX and email-smtp sending endpoints. SES receiving is not IMAP; WorkMail distinct."
+    },
+    {
+      "id": 106,
+      "name": "Mailgun",
+      "file": "Mailgun.txt",
+      "domains": [],
+      "mx_exact": [
+        "mxa.mailgun.org",
+        "mxb.mailgun.org",
+        "mxa.eu.mailgun.org",
+        "mxb.eu.mailgun.org",
+        "mxa.au.mailgun.org",
+        "mxb.au.mailgun.org"
+      ],
+      "mx_suffixes": [],
+      "role": "InboundService",
+      "sources": [
+        "https://documentation.mailgun.com/docs/mailgun/api-reference/api-overview"
+      ],
+      "note": "Route/store/forward processing, not evidence of an end-user mailbox."
+    },
+    {
+      "id": 107,
+      "name": "iphmx",
+      "file": "iphmx.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "iphmx.com"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://docs.ces.cisco.com/docs/hostnames",
+        "https://docs.ces.cisco.com/docs/review-and-validate-mx-records"
+      ],
+      "note": "Gateway cannot determine downstream Google/Microsoft backend."
+    },
+    {
+      "id": 113,
+      "name": "hetemail",
+      "file": "hetemail.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx.hetemail.jp",
+        "mx-proxy501.heteml.jp",
+        "mx-proxy502.heteml.jp"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://support.heteml.jp/hc/ja/articles/360042150133-%E3%83%AC%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E8%A8%AD%E5%AE%9A-%E7%B7%A8%E9%9B%86-%E6%96%B9%E6%B3%95%E3%82%92%E6%95%99%E3%81%88%E3%81%A6"
+      ],
+      "note": "Do not use arbitrary heteml or hetemail brand substring."
+    },
+    {
+      "id": 116,
+      "name": "sakura",
+      "file": "sakura.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "sakura.ne.jp"
+      ],
+      "role": "MailboxHost",
+      "sources": [
+        "https://help.sakura.ad.jp/domain/2865"
+      ],
+      "note": "Matches Sakura-owned initial hosting domain, not arbitrary customer-domain mail servers. DNS nameservers dns.ne.jp are not receiving MX evidence."
+    },
+    {
+      "id": 119,
+      "name": "nifty",
+      "file": "nifty.txt",
+      "domains": [
+        "nifty.com",
+        "mba.nifty.com"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://mail.nifty.com/info/manual/"
+      ],
+      "note": "Suggested email_domain_suffixes requires explicit model support; never reinterpret SMTP/IMAP client endpoint as inbound MX host.",
+      "email_domain_suffixes": [
+        "nifty.com"
+      ]
+    },
+    {
+      "id": 121,
+      "name": "biglobe",
+      "file": "biglobe.txt",
+      "domains": [
+        "love.biglobe.ne.jp"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://email.biglobe.ne.jp/myadr/service.html"
+      ],
+      "note": "Page redirects to /myadr/. Do not generalize the old search-only memail.jp claim without a fetched current source.",
+      "email_domain_suffixes": [
+        "biglobe.ne.jp"
+      ]
+    },
+    {
+      "id": 133,
+      "name": "ocn",
+      "file": "ocn.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://support.ntt.com/personal/purpose/detail/pid2990021006/"
+      ],
+      "note": "Requires email-domain suffix support. Existing mx_suffixes field is NOT interchangeable; pop/smtp/imap.ocn.ne.jp are client endpoints, not documented receiving MX here.",
+      "email_domain_suffixes": [
+        "ocn.ne.jp"
+      ]
+    },
+    {
+      "id": 134,
+      "name": "goope.jp",
+      "file": "goope_jp.txt",
+      "domains": [],
+      "mx_exact": [
+        "smtp.goope.jp"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://help.goope.jp/hc/ja/articles/16472557878419-%E3%81%8A%E5%90%8D%E5%89%8D-com%E3%81%A7%E5%8F%96%E5%BE%97%E3%81%97%E3%81%9F%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%81%AE%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95"
+      ],
+      "note": "Despite smtp prefix this host qualifies because the official table explicitly labels MX."
+    },
+    {
+      "id": 139,
+      "name": "stackmail(20i)",
+      "file": "stackmail(20i).txt",
+      "domains": [],
+      "mx_exact": [
+        "mx.stackmail.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://docs.20i.com/email-hosting/mail-dns-records"
+      ],
+      "note": "Catalogue ID143 stackmail is duplicate; retain row but do not give it conflicting identical rules. Canonical ID139 suggested."
+    },
+    {
+      "id": 140,
+      "name": "infomaniak",
+      "file": "infomaniak.txt",
+      "domains": [],
+      "mx_exact": [
+        "mta-gw.infomaniak.ch"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://infomaniak.com/en/support/faq/1775/link-an-infomaniak-mail-service-to-an-external-service"
+      ],
+      "note": "Do not conflate SPF hosts with receiving MX."
+    },
+    {
+      "id": 141,
+      "name": "hostpoint",
+      "file": "hostpoint.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.mail.hostpoint.ch",
+        "mx2.mail.hostpoint.ch"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://support.hostpoint.ch/de/produkte/webhosting/erste-schritte/wie-wechsle-ich-zu-hostpoint"
+      ],
+      "note": "No mailbox existence guarantee."
+    },
+    {
+      "id": 148,
+      "name": "tigertech",
+      "file": "tigertech.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx.tigertech.net"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://support.tigertech.net/external-dns-mail"
+      ],
+      "note": "Do not treat customers.tigertech.net SPF/alias hosts as inbound MX evidence."
+    },
+    {
+      "id": 150,
+      "name": "mailinblack",
+      "file": "mailinblack.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "mailinblack.com"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://support.mailinblack.com/fr/articles/143207-online-comment-editer-les-parametres-dns-mx-d-un-domaine"
+      ],
+      "note": "Gateway only; no blanket inference from outbound SPF."
+    },
+    {
+      "id": 151,
+      "name": "daumoffice",
+      "file": "daumoffice.txt",
+      "domains": [],
+      "mx_exact": [
+        "aspmx.daum.net",
+        "alt.aspmx.daum.net"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://cs.daum.net/faq/service/43/category/13114/detail/24408"
+      ],
+      "note": "Separate from consumer DaumID36 exact daum.net/hanmail.net. No generic daum.net MX suffix needed."
+    },
+    {
+      "id": 153,
+      "name": "trendmicro",
+      "file": "trendmicro.txt",
+      "domains": [],
+      "mx_exact": [
+        "im.emailsecurity.trendmicro.com",
+        "prefilter.emailsecurity.trendmicro.eu"
+      ],
+      "mx_suffixes": [
+        "in.tmems-jp.trendmicro.com",
+        "in.tmes.trendmicro.com",
+        "im.emailsecurity.trendmicro.eu"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://success.trendmicro.com/ja-JP/solution/ka-0010589",
+        "https://success.trendmicro.com/en-US/solution/KA-0002846"
+      ],
+      "note": "HES EOL2024; these are TMEMS and IMSVA prefilter. Don't classify arbitrary trendmicro.com or outbound relay.* as mailbox hosting."
+    },
+    {
+      "id": 154,
+      "name": "hostedemail",
+      "file": "hostedemail.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "hostedemail.com"
+      ],
+      "role": "MailboxHost",
+      "sources": [
+        "https://support.opensrs.com/support/solutions/articles/201000063458-configuring-dns-for-opensrs-hosted-email"
+      ],
+      "note": "OpenSRS receiving platform, including reseller clusters; does not identify the contracting reseller."
+    },
+    {
+      "id": 157,
+      "name": "retarus",
+      "file": "retarus.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "mail.eu.retarus.com"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://docs.retarus.com/seg/retarus-email-security-data-center-operations-cust"
+      ],
+      "note": "Only EU dedicated family supported by fetched evidence; do not guess all retarus.com subdomains."
+    },
+    {
+      "id": 158,
+      "name": "fortimailcloud",
+      "file": "fortimailcloud.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "fortimailcloud.com"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://community.fortinet.com/fortimail-26/technical-tip-fortimail-cloud-with-office-365-shows-error-550-domain-domain-com-is-not-a-protected-domain-148352"
+      ],
+      "note": "Only FortiMail Cloud shared infrastructure, not arbitrary on-prem FortiMail named fortimail.<customer>."
+    },
+    {
+      "id": 161,
+      "name": "feishu",
+      "file": "feishu.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.feishu.cn",
+        "mx2.feishu.cn",
+        "mx3.feishu.cn"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://feishu.cn/hc/zh-CN/articles/360049067888"
+      ],
+      "note": "Lark international onlarksuite.com SPF is not inbound MX evidence; do not conflate."
+    },
+    {
+      "id": 168,
+      "name": "fireeyecloud",
+      "file": "fireeyecloud.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "us.email.fireeyecloud.com",
+        "emea.email.fireeyecloud.com",
+        "ap.email.fireeyecloud.com",
+        "ca.email.fireeyecloud.com",
+        "us.etp.fireeyegov.com"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://docs.trellix.com/data-and-email/docs/configuring-inline-mode-2.md"
+      ],
+      "note": "Avoid email-out.fireeyecloud.com; no broad fireeyecloud.com catchall."
+    },
+    {
+      "id": 172,
+      "name": "Google Workspace",
+      "file": "google_workspace.txt",
+      "domains": [],
+      "mx_exact": [
+        "smtp.google.com",
+        "aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "alt3.aspmx.l.google.com",
+        "alt4.aspmx.l.google.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://support.google.com/a/answer/174125?hl=en"
+      ],
+      "note": "Current smtp.google.com documented by Google. Legacy ASPMX receiving targets retained from existing Google infrastructure support, narrowed to exact hosts."
+    },
+    {
+      "id": 173,
+      "name": "Tencent Exmail",
+      "file": "tencent_exmail.txt",
+      "domains": [],
+      "mx_exact": [
+        "mxbiz1.qq.com",
+        "mxbiz2.qq.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://open.work.weixin.qq.com/help2/pc/15333?person_id=1"
+      ],
+      "note": "New separate business bucket advisable: current QQ ID10 broad qq.com matches both QQ free and Exmail unless exact rules override."
+    },
+    {
+      "id": 174,
+      "name": "Huawei Cloud KooMail",
+      "file": "huawei_cloud_koomail.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.sparkspace.huaweicloud.com",
+        "mx2.sparkspace.huaweicloud.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://support.huaweicloud.com/instg-koomail/zh-cn_topic_0000002170652248.html"
+      ],
+      "note": "Existing labelhwmail is ambiguous: mapID164 only if intended Huawei Cloud; otherwise add new explicit Huawei Cloud provider rather than assume HWmail equivalence."
+    },
+    {
+      "id": 175,
+      "name": "MailChannels Inbound",
+      "file": "mailchannels_inbound.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.mailchannels.net",
+        "mx2.mailchannels.net"
+      ],
+      "mx_suffixes": [],
+      "role": "Gateway",
+      "sources": [
+        "https://docs.mailchannels.com/inbound/downstream-records"
+      ],
+      "note": "Shared inbound filtering gateway; does not prove DreamHost or any other backend host."
+    },
+    {
+      "id": 176,
+      "name": "Cloudflare Email Security",
+      "file": "cloudflare_email_security.txt",
+      "domains": [],
+      "mx_exact": [
+        "mxa.global.inbound.cf-emailsecurity.net",
+        "mxb.global.inbound.cf-emailsecurity.net"
+      ],
+      "mx_suffixes": [],
+      "role": "Gateway",
+      "sources": [
+        "https://developers.cloudflare.com/cloudflare-one/email-security/setup/pre-delivery-deployment/prerequisites/gsuite-email-security-mx"
+      ],
+      "note": "Documented global inbound gateway hosts only. Do not infer Google/Microsoft backend from the Cloudflare gateway."
+    },
+    {
+      "id": 177,
+      "name": "Jellyfish Email Protection",
+      "file": "jellyfish_email_protection.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1-hosting.jellyfish.systems",
+        "mx2-hosting.jellyfish.systems",
+        "mx3-hosting.jellyfish.systems"
+      ],
+      "mx_suffixes": [],
+      "role": "Gateway",
+      "sources": [
+        "https://namecheap.com/support/knowledgebase/article.aspx/10560/2216/how-to-configure-jellyfish-for-a-domain"
+      ],
+      "note": "Only documented shared-hosting inbound targets. Corporate mx1/mx2.jellyfish.systems not guessed from these records."
+    }
+  ]
+}
