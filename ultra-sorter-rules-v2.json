@@ -1,0 +1,2833 @@
+{
+  "schema": 2,
+  "revision": 2026122902,
+  "published_utc": "2026-12-29T04:19:30.205Z",
+  "rules": [
+    {
+      "id": 2,
+      "name": "Office365",
+      "file": "office365.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "mail.protection.outlook.com"
+      ],
+      "role": "MailboxHost",
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/enterprise/external-domain-name-system-records?view=o365-worldwide"
+      ],
+      "note": "Exchange Online inbound infrastructure; does not identify which reseller sold the service."
+    },
+    {
+      "id": 3,
+      "name": "Gmail",
+      "file": "gmail.txt",
+      "domains": [
+        "gmail.com",
+        "googlemail.com"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://support.google.com/a/answer/174125?hl=en"
+      ],
+      "note": "Consumer aliases retained from existing configuration; custom Google-hosted domains use the separate Workspace bucket."
+    },
+    {
+      "id": 5,
+      "name": "Yahoo business",
+      "file": "yahoobusiness.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://help.turbify.com/articles/business-mail",
+        "https://help.turbify.com/article/using-mx-records-of-turbify-while-hosting-with-a-third-party"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Only an actual MX within the verified Turbify namespace supports suspicion. Do not invent bizmail.yahoo.com or infer a business reseller from shared yahoodns.net.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "turbify.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 7,
+      "name": "sherwebcloud",
+      "file": "sherwebcloud.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.sherweb.com/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Did not validate ownership/receiving use of sherwebcloud.com; do not invent it based on catalogue label.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "sherweb.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "sherwebcloud"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "qq",
+      "file": "qq.txt",
+      "domains": [
+        "qq.com"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://open.work.weixin.qq.com/help2/pc/15333?person_id=1"
+      ],
+      "note": "Consumer qq.com exact domain retained. Tencent Exmail custom domains are identified separately; arbitrary qq.com MX suffix is not used."
+    },
+    {
+      "id": 11,
+      "name": "netease_qiye",
+      "file": "netease_qiye.txt",
+      "domains": [],
+      "mx_exact": [
+        "hzmx01.mxmail.netease.com",
+        "hzmx02.mxmail.netease.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://qiye.163.com/doc/%E5%A6%82%E4%BD%95%E8%BF%9B%E8%A1%8CDNS%E8%AE%BE%E7%BD%AE.pdf"
+      ],
+      "note": "Other qiye163mx01/02.mxmail.netease.com are indexed in third-party pages; not included as exact verified in this pass. The dedicated namespace mxmail.netease.com may be a reasonable broader suffix if curator explicitly accepts that scope."
+    },
+    {
+      "id": 12,
+      "name": "netease",
+      "file": "netease.txt",
+      "domains": [
+        "163.com",
+        "126.com",
+        "yeah.net"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://help.mail.163.com/faqDetail.do?code=d7a5dc8471cd0c0e8b4b8f4f8e49998b374173cfe9171305fa1ce630d7f67ac2a6e4653463408f93"
+      ],
+      "note": "Exact consumer domains only. Do not use suffix163.com for arbitrary business domains or sending SPF."
+    },
+    {
+      "id": 13,
+      "name": "263",
+      "file": "263.txt",
+      "domains": [],
+      "mx_exact": [
+        "mxwcom.263xmail.com",
+        "mxcom.263xmail.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.263.net/success/mail/move/20150907/857.html"
+      ],
+      "note": "Historical official page; coverage intentionally limited to documented hosts. No generic 263 substring."
+    },
+    {
+      "id": 14,
+      "name": "aliyun",
+      "file": "aliyun.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.qiye.aliyun.com",
+        "mx2.qiye.aliyun.com",
+        "mx3.qiye.aliyun.com",
+        "mxn.mxhichina.com",
+        "mxw.mxhichina.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://help.aliyun.com/en/document_detail/36710.html"
+      ],
+      "note": "Do not match generic aliyun.com or hichina DNS/hosting as proof of receiving mail."
+    },
+    {
+      "id": 15,
+      "name": "sina",
+      "file": "sina.txt",
+      "domains": [
+        "sina.com",
+        "sina.cn",
+        "2008.sina.com",
+        "51uc.com",
+        "vip.sina.com"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://mail.sina.com.cn/service_license.html"
+      ],
+      "note": "Exact domain aliases only; no guessed custom-domain infrastructure."
+    },
+    {
+      "id": 17,
+      "name": "21cn",
+      "file": "21cn.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://mail.21cn.com/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. No shared receiving MX host or exhaustive address-alias list is stated in extracted portal text. Treat this as suspected brand/domain identity, not exhaustive hosting proof.",
+      "suspected_domains": [
+        "21cn.com"
+      ],
+      "suspected_mx_suffixes": [
+        "21cn.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 18,
+      "name": "NameCheap",
+      "file": "namecheap.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.privateemail.com",
+        "mx2.privateemail.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://namecheap.com/support/knowledgebase/article.aspx/1340/2176/how-to-set-up-dns-records-for-namecheap-private-email-using-private-email-mail-servers"
+      ],
+      "note": "Identifies Private Email infrastructure, not every mail product sold by Namecheap."
+    },
+    {
+      "id": 19,
+      "name": "networksolutions",
+      "file": "networksolutions.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.netsolmail.net",
+        "mx.myregisteredsite.com",
+        "mx001.netsol.xion.oxcs.net",
+        "mx002.netsol.xion.oxcs.net",
+        "mx003.netsol.xion.oxcs.net",
+        "mx004.netsol.xion.oxcs.net"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://networksolutions.com/help/article/what-are-my-email-dns-settings",
+        "https://networksolutions.com/help/article/cloud-mail-dns-settings"
+      ],
+      "note": "The same Cloud Mail page distinguishes web.com and register.com hosts; do not use broad oxcs.net suffix."
+    },
+    {
+      "id": 20,
+      "name": "hinet",
+      "file": "hinet.txt",
+      "domains": [
+        "ms1.hinet.net",
+        "ms2.hinet.net",
+        "ms3.hinet.net",
+        "ms4.hinet.net",
+        "ms5.hinet.net",
+        "ms6.hinet.net",
+        "ms7.hinet.net",
+        "ms8.hinet.net",
+        "ms9.hinet.net",
+        "ms10.hinet.net",
+        "ms11.hinet.net",
+        "ms12.hinet.net",
+        "ms13.hinet.net",
+        "ms14.hinet.net",
+        "ms15.hinet.net",
+        "ms16.hinet.net",
+        "ms17.hinet.net",
+        "ms18.hinet.net",
+        "ms19.hinet.net",
+        "ms20.hinet.net",
+        "ms21.hinet.net",
+        "ms22.hinet.net",
+        "ms23.hinet.net",
+        "ms24.hinet.net",
+        "ms25.hinet.net",
+        "ms26.hinet.net",
+        "ms27.hinet.net",
+        "ms28.hinet.net",
+        "ms29.hinet.net",
+        "ms30.hinet.net",
+        "ms31.hinet.net",
+        "ms32.hinet.net",
+        "ms33.hinet.net",
+        "ms34.hinet.net",
+        "ms35.hinet.net",
+        "ms36.hinet.net",
+        "ms37.hinet.net",
+        "ms38.hinet.net",
+        "ms39.hinet.net",
+        "ms40.hinet.net",
+        "ms41.hinet.net",
+        "ms42.hinet.net",
+        "ms43.hinet.net",
+        "ms44.hinet.net",
+        "ms45.hinet.net",
+        "ms46.hinet.net",
+        "ms47.hinet.net",
+        "ms48.hinet.net",
+        "ms49.hinet.net",
+        "ms50.hinet.net",
+        "ms51.hinet.net",
+        "ms52.hinet.net",
+        "ms53.hinet.net",
+        "ms54.hinet.net",
+        "ms55.hinet.net",
+        "ms56.hinet.net",
+        "ms57.hinet.net",
+        "ms58.hinet.net",
+        "ms59.hinet.net",
+        "ms60.hinet.net",
+        "ms61.hinet.net",
+        "ms62.hinet.net",
+        "ms63.hinet.net",
+        "ms64.hinet.net",
+        "ms65.hinet.net",
+        "ms66.hinet.net",
+        "ms67.hinet.net",
+        "ms68.hinet.net",
+        "ms69.hinet.net",
+        "ms70.hinet.net",
+        "ms71.hinet.net",
+        "ms72.hinet.net",
+        "ms73.hinet.net",
+        "ms74.hinet.net",
+        "ms75.hinet.net",
+        "ms76.hinet.net",
+        "ms77.hinet.net",
+        "ms78.hinet.net",
+        "ms79.hinet.net",
+        "ms80.hinet.net",
+        "ms81.hinet.net",
+        "ms82.hinet.net",
+        "msa.hinet.net",
+        "umail.hinet.net"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://lib.webmail.hinet.net/statement/F-soft-1.htm"
+      ],
+      "note": "Do not infer all hinet.net subdomains or all MXhinet.net belong to consumer mailbox. hiMail mentioned as separate site so omitted here."
+    },
+    {
+      "id": 21,
+      "name": "hibox",
+      "file": "hibox.txt",
+      "domains": [
+        "hibox.biz"
+      ],
+      "mx_exact": [
+        "mailfilter.hibox.biz"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://w3.hibox.hinet.net/iwc_static/c11n/allDomain/layout/login/en-us/QA_support.html"
+      ],
+      "note": "Other official technical page indexed mailfilter.hibox.hinet.net but fetch returned403; that target is not included."
+    },
+    {
+      "id": 22,
+      "name": "hiworks",
+      "file": "hiworks.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.hiworks.com",
+        "mx2.hiworks.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://biz-solution.hiworks.com/faq/detail/3700/7600"
+      ],
+      "note": "Legacy mailapp.hiworks.co.kr appears in third-party sources; not verified in read official current page, exclude."
+    },
+    {
+      "id": 24,
+      "name": "Synaq",
+      "file": "synaq.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.synaq.com/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. No shared inbound MX target is published on the fetched page. Namespace match supports suspicion, not certainty or backend mailbox proof.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "synaq.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "synaq"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "mweb.co.za",
+      "file": "mweb.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.mweb.co.za/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Homepage does not document receiving MX; namespace clue only.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "mweb.co.za"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 26,
+      "name": "1and1 & ionos",
+      "file": "1and1&ionos.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx00.ionos.com",
+        "mx01.ionos.com",
+        "mx00.1and1.com",
+        "mx01.1and1.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.ionos.com/help/email/troubleshooting-mail-basic-mail-business/adjusting-mx-records-for-receiving-email-via-ionos-mail-servers/"
+      ],
+      "note": "Only .com region verified; do not invent .de/.co.uk variants."
+    },
+    {
+      "id": 27,
+      "name": "ecounterp",
+      "file": "ecounterp.txt",
+      "domains": [],
+      "mx_exact": [
+        "wmx.ecount.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://download.ecounterp.com/doc_webmail_manual.pdf?ver=2025071801"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. The catalogue legacy name ecounterp maps to the ECOUNT webmail service documented by the vendor; SPF and login hosts are not treated as receiving targets.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 28,
+      "name": "yandex",
+      "file": "yandex.txt",
+      "domains": [
+        "yandex.ru",
+        "yandex.com",
+        "yandex.ua",
+        "yandex.kz"
+      ],
+      "mx_exact": [
+        "mx.yandex.net"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://yandex.com/support/yandex-360/business/admin/en/domains/dns/mx"
+      ],
+      "note": "Consumer aliases retained; documented custom-domain receiving target only."
+    },
+    {
+      "id": 29,
+      "name": "cn4e",
+      "file": "cn4e.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://v6.35.com/v2/help/detail?id=148",
+        "https://35.com/zx/537650.html"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Legacy alias documentation does not establish a current universal receiving MX. Match namespace only as suspected; current mx1/mx2.yunyou.top belongs to ID60. Optional whole-DNS-label brand heuristic is deliberately low confidence, not a vendor-documented MX endpoint; do not use arbitrary substrings.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "cn4e.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "cn4e"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "netvigator",
+      "file": "netvigator.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.netvigator.com/eng/email/index.html"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Exact consumer domain can be treated as known brand if accepted; no receiving MX host is printed on fetched page, so suffix-only MX classification remains suspected. Optional whole-DNS-label brand heuristic is deliberately low confidence, not a vendor-documented MX endpoint; do not use arbitrary substrings.",
+      "suspected_domains": [
+        "netvigator.com"
+      ],
+      "suspected_mx_suffixes": [
+        "netvigator.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "netvigator"
+      ]
+    },
+    {
+      "id": 31,
+      "name": "abchk",
+      "file": "abchk.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://abchk.com/",
+        "https://abchk.com/contactus.php"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. No shared receiving MX endpoints published in fetched pages. Namespace-only classification is suspected. Optional whole-DNS-label brand heuristic is deliberately low confidence, not a vendor-documented MX endpoint; do not use arbitrary substrings.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "abchk.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "abchk"
+      ]
+    },
+    {
+      "id": 35,
+      "name": "aruba",
+      "file": "aruba.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://guide.aruba.it/hosting-e-domini/gestione-dns/gestione-name-server-e-record/gestire-record-posta-mx"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Customer-domain MX cannot establish Aruba by hostname. Do not use generic label 'mx' or fixed DNS IP snapshots as a rule.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "aruba.it"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "aruba"
+      ]
+    },
+    {
+      "id": 37,
+      "name": "worksmobile",
+      "file": "worksmobile.txt",
+      "domains": [],
+      "mx_exact": [
+        "jp1-aspmx1.worksmobile.com",
+        "jp1-aspmx2.worksmobile.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://line-works.com/guide/mail/mail-gateway"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. Only documented Japan targets; do not invent Korean/other regional variants.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 40,
+      "name": "kasserver",
+      "file": "kasserver.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "kasserver.com"
+      ],
+      "role": "MailboxHost",
+      "sources": [
+        "https://all-inkl.com/en/support/tutorials/kas/tools/dns-tools/how-to-change-the-a-record-of-a-domain_241.html"
+      ],
+      "note": "Shared ALL-INKL incoming platform; customer-domain MX without this suffix cannot be attributed by this rule."
+    },
+    {
+      "id": 42,
+      "name": "register.it",
+      "file": "register.it.txt",
+      "domains": [],
+      "mx_exact": [
+        "mail.register.it"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://register.it/assistenza/cambiare-dns"
+      ],
+      "note": "Do not infer Microsoft 365 customers or unrelated register.com from registrar ownership."
+    },
+    {
+      "id": 43,
+      "name": "register.com",
+      "file": "register.com.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx001.register.xion.oxcs.net",
+        "mx002.register.xion.oxcs.net",
+        "mx003.register.xion.oxcs.net",
+        "mx004.register.xion.oxcs.net"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://networksolutions.com/help/article/cloud-mail-dns-settings"
+      ],
+      "note": "Legacy mx07.register.com only seen in third-party search result; NOT qualified or added."
+    },
+    {
+      "id": 45,
+      "name": "mailplug",
+      "file": "mailplug.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.mailplug.com/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Receiving target not present in fetched documentation. Namespace-only fallback is suspected, not verified hosting. Optional whole-DNS-label brand heuristic is deliberately low confidence, not a vendor-documented MX endpoint; do not use arbitrary substrings.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "mailplug.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "mailplug"
+      ]
+    },
+    {
+      "id": 46,
+      "name": "whoisworks",
+      "file": "whoisworks.txt",
+      "domains": [],
+      "mx_exact": [
+        "aspmx.whoisworks.com",
+        "alf1.aspmx.whoisworks.com",
+        "alf2.aspmx.whoisworks.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://m.whois.co.kr/mail_wmail.php?act=process"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. Priority10 documented; do not use generic whois domain or unrelated WHOIS registration as evidence.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 47,
+      "name": "bizmeka",
+      "file": "bizmeka.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://ezportal.bizmeka.com/html/userTipNew/html/ma-docs/ma_03.html",
+        "https://ezportal.bizmeka.com/help/ko/po-docs/po-01.html"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Only a low-confidence namespace fallback; MX configuration screenshots/panel values not independently verified. Optional whole-DNS-label brand heuristic is deliberately low confidence, not a vendor-documented MX endpoint; do not use arbitrary substrings.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "bizmeka.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "bizmeka"
+      ]
+    },
+    {
+      "id": 50,
+      "name": "mail.com",
+      "file": "mail.com.txt",
+      "domains": [
+        "mail.com",
+        "usa.com",
+        "accountant.com",
+        "activist.com",
+        "adexec.com",
+        "alumni.com",
+        "archaeologist.com",
+        "bartender.net",
+        "chef.net",
+        "chemist.com",
+        "collector.org",
+        "columnist.com",
+        "comic.com",
+        "hairdresser.net",
+        "consultant.com",
+        "contractor.net",
+        "counsellor.com",
+        "diplomats.com",
+        "dr.com",
+        "engineer.com",
+        "financier.com",
+        "fireman.net",
+        "gardener.com",
+        "geologist.com",
+        "graphic-designer.com",
+        "graduate.org",
+        "legislator.com",
+        "lobbyist.com",
+        "minister.com",
+        "musician.org",
+        "optician.com",
+        "orthodontist.net",
+        "pediatrician.com",
+        "photographer.net",
+        "physicist.net",
+        "politician.com",
+        "priest.com",
+        "programmer.net",
+        "registerednurses.com",
+        "repairman.com",
+        "secretary.net",
+        "socialworker.net",
+        "sociologist.com",
+        "songwriter.net",
+        "teachers.org",
+        "techie.com",
+        "technologist.com",
+        "therapist.net",
+        "publicist.com",
+        "realtyagent.com",
+        "artlover.com",
+        "bikerider.com",
+        "birdlover.com",
+        "kittymail.com",
+        "lovecat.com",
+        "marchmail.com",
+        "boardermail.com",
+        "brew-master.com",
+        "catlover.com",
+        "clubmember.org",
+        "nonpartisan.com",
+        "petlover.com",
+        "doglover.com",
+        "greenmail.net",
+        "hackermail.com",
+        "theplate.com",
+        "africamail.com",
+        "australiamail.com",
+        "berlin.com",
+        "brazilmail.com",
+        "chinamail.com",
+        "dublin.com",
+        "dutchmail.com",
+        "englandmail.com",
+        "europe.com",
+        "arcticmail.com",
+        "europemail.com",
+        "germanymail.com",
+        "irelandmail.com",
+        "israelmail.com",
+        "italymail.com",
+        "koreamail.com",
+        "mexicomail.com",
+        "moscowmail.com",
+        "munich.com",
+        "asia.com",
+        "polandmail.com",
+        "safrica.com",
+        "scotlandmail.com",
+        "spainmail.com",
+        "swedenmail.com",
+        "swissmail.com",
+        "torontomail.com"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.mail.com/mail/domains/"
+      ],
+      "note": "Only exact consumer aliases explicitly listed on mail.com's official domain page. No arbitrary substring inference."
+    },
+    {
+      "id": 52,
+      "name": "nominalia",
+      "file": "nominalia.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.nominalia.com/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Reseller or shared email infrastructure may use unrelated domains; namespace match is suspected only.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "nominalia.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 53,
+      "name": "rediffmailpro",
+      "file": "rediffmailpro.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.rediffmailpro.com/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. No official universal receiving MX target extracted; custom receiving namespaces need further documentation.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "rediffmailpro.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 54,
+      "name": "serviciodecorreo",
+      "file": "serviciodecorreo.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.serviciodecorreo.es/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Webmail endpoint/brand domain alone does not establish universal MX; suspected namespace match only.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "serviciodecorreo.es"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 55,
+      "name": "redtailtechnology",
+      "file": "redtailtechnology.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.redtailtechnology.com/",
+        "https://help.redtailtechnology.com/hc/en-us/articles/203966010-What-is-an-MX-Record-"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. mail1.redtailtechnology.com was search-index evidence only, so not promoted to exact verified MX.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "redtailtechnology.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 56,
+      "name": "chinaemail.cn",
+      "file": "chinaemail.cn.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.chinaemail.cn/login.php?lan=tw"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. No shared receiving MX documentation was fetched. Namespace-only suspected fallback; do not classify every BossMail installation as this provider. Optional whole-DNS-label brand heuristic is deliberately low confidence, not a vendor-documented MX endpoint; do not use arbitrary substrings.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "chinaemail.cn"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "chinaemail"
+      ]
+    },
+    {
+      "id": 58,
+      "name": "zmail300.com",
+      "file": "zmail300.com.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx.zmail300.cn",
+        "mx1.zmail300.cn"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.300.cn/service/218.html"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. Legacy catalogue label says zmail300.com; verified receiving namespace is zmail300.cn. Preserve old category/file names but match documented .cn targets.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 59,
+      "name": "dns.com.cn",
+      "file": "dns.com.cn.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.dns.com.cn/email"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Page does not publish shared receiving targets. Namespace match is a suspected platform, not confirmed host.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "dns.com.cn"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 60,
+      "name": "yunyou",
+      "file": "yunyou.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.yunyou.top",
+        "mx2.yunyou.top"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://v6.35.com/v2/help/detail?id=148"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. This is current infrastructure; legacy cn4e remains a separate historical low-confidence bucket.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 61,
+      "name": "fusemail",
+      "file": "fusemail.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "mailanyone.net",
+        "mx25.net"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://helpdesk.vipre.com/hc/en-us/articles/115001720948-MX-records-and-IP-ranges-for-VIPRE-Email-Security",
+        "https://success.vipre.com/email-cloud-basics/email-security-cloud-update-mx-records",
+        "https://success.vipre.com/email-security-cloud-release-notes/email-cloud-migration"
+      ],
+      "note": "Gateway/hosted infrastructure brand only; do not promise backend mailbox provider."
+    },
+    {
+      "id": 62,
+      "name": "World4You",
+      "file": "world4you.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://faq.world4you.com/en/articles/4814-where-can-i-find-the-mx-records-at-world4you"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Only vendor namespace/brand is established, not a universal target.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "world4you.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "world4you"
+      ]
+    },
+    {
+      "id": 63,
+      "name": "barracuda",
+      "file": "barracuda.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "ess.barracudanetworks.com"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://documentation.campus.barracuda.com/wiki/display/BSFv51/How+to+Set+Up+Your+Cloud+Protection+Layer",
+        "https://documentation.campus.barracuda.com/wiki/spaces/EGD/pages/2851259"
+      ],
+      "note": "Regional ess.au/de/uk families were not validated by an inbound-specific target in fetched pages; do not silently invent them. MX may be low-priority verification record alongside genuine delivery MX."
+    },
+    {
+      "id": 64,
+      "name": "ukraine",
+      "file": "ukraine.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.ukraine.com.ua/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Legacy catalogue label Ukraine is ambiguous; rule covers Hosting Ukraine namespace only, not every Ukrainian domain.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "ukraine.com.ua"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 65,
+      "name": "proofpoint",
+      "file": "proofpoint.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "ppe-hosted.com",
+        "pphosted.com"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://proofpoint.com/sites/default/files/getting_started_guide_us1-011117-cm.pdf",
+        "https://proofpoint.com/sites/default/files/getting_started_guide_eu1-cm.pdf"
+      ],
+      "note": "Existing pphosted.com remains enterprise rule; this addition is Essentials gateway only. Docs older, do not hardcode current regional availability from PDFs."
+    },
+    {
+      "id": 66,
+      "name": "123-reg",
+      "file": "123-reg.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.123-reg.co.uk/support/domains/how-do-i-set-up-an-mx-record-on-my-domain-name"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Shared with GoDaddy; MX alone cannot uniquely assign reseller 123-reg. Existing verified GoDaddy rule should take precedence; only consider as ambiguous candidate.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "secureserver.net"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 67,
+      "name": "strato",
+      "file": "strato.txt",
+      "domains": [],
+      "mx_exact": [
+        "smtpin.rzone.de"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://strato-hosting.co.uk/faq/domain/which-dns-records-are-available-and-how-can-i-manage-them"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. Use the exact receiving hostname; not all rzone.de infrastructure is documented as receiving MX.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 68,
+      "name": "zoho",
+      "file": "zoho.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx.zoho.com",
+        "mx2.zoho.com",
+        "mx3.zoho.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.zoho.com/mail/help/adminconsole/configure-email-delivery.html"
+      ],
+      "note": "US data-center targets verified. Other regional target values are not guessed."
+    },
+    {
+      "id": 69,
+      "name": "AppSuite",
+      "file": "AppSuite.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.open-xchange.com/products/ox-app-suite"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. A whole-label appsuite is only a weak software fingerprint. MX cannot normally determine App Suite or the reseller; do not use generic 'mail' labels or every ox.io host.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "appsuite"
+      ]
+    },
+    {
+      "id": 70,
+      "name": "one.com",
+      "file": "one.com.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "mx.one.com",
+        "mx.service.one"
+      ],
+      "role": "MailboxHost",
+      "sources": [
+        "https://help.one.com/hc/en-us/articles/17038200070545"
+      ],
+      "note": "Cluster name is domain-specific; do not assume all one.com mail DNS uses one exact host."
+    },
+    {
+      "id": 71,
+      "name": "bluehost",
+      "file": "bluehost.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://bluehost.com/help/article/bh-email-dns-email-services"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Titan is already canonical ID152 and Google Workspace has its own category. Do not call all Titan customers Bluehost; only an actual Bluehost namespace signal can support suspected attribution.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "bluehost.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 72,
+      "name": "eim.ae",
+      "file": "eim.ae.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.etisalat.ae/ar/smb/broadcast/2025/brand-tov.html"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Document establishes legacy mail brand/domain but not receiving MX targets. Some old client settings ceased support March2025; do not assume mailbox validity.",
+      "suspected_domains": [
+        "eim.ae"
+      ],
+      "suspected_mx_suffixes": [
+        "eim.ae"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 73,
+      "name": "carrierzone",
+      "file": "carrierzone.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.carrierzone.com/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. No receiving MX pattern verified; broad namespace is suspected platform attribution only.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "carrierzone.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 75,
+      "name": "Mimecast",
+      "file": "mimecast.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "mimecast.com",
+        "mimecast.co.za",
+        "mimecast-offshore.com"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://mimecastsupport.zendesk.com/hc/en-us/articles/34000417366675-Account-Settings-Mimecast-Gateway-Configuration"
+      ],
+      "note": "Gateway not definitive backend; exact inbound host list can be used if schema supports ExactMx."
+    },
+    {
+      "id": 76,
+      "name": "AT&T",
+      "file": "at&t.txt",
+      "domains": [
+        "att.net",
+        "currently.com",
+        "sbcglobal.net",
+        "bellsouth.net"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://more.att.com/email/",
+        "https://more.att.com/login/sbcglobal-email",
+        "https://more.att.com/login/bellsouth-email"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. Backend may be Yahoo; consumer brand category can be exact-domain based.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 79,
+      "name": "Coremail",
+      "file": "coremail.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.coremail.cn/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Most independently hosted Coremail installations cannot be identified by MX namespace. Only provider-owned coremail.cn MX matches are a suspected clue; do not use generic 'mail' or software-name substring. Optional whole-DNS-label brand heuristic is deliberately low confidence, not a vendor-documented MX endpoint; do not use arbitrary substrings.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "coremail.cn"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "coremail"
+      ]
+    },
+    {
+      "id": 80,
+      "name": "fastmail",
+      "file": "fastmail.txt",
+      "domains": [
+        "fastmail.com"
+      ],
+      "mx_exact": [
+        "in1-smtp.messagingengine.com",
+        "in2-smtp.messagingengine.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.fastmail.com/help/articles/1500000277962/"
+      ],
+      "note": "Only documented receiving targets; not arbitrary messagingengine.com substring."
+    },
+    {
+      "id": 81,
+      "name": "locaweb",
+      "file": "locaweb.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx.a.locaweb.com.br",
+        "mx.b.locaweb.com.br",
+        "mx.core.locaweb.com.br",
+        "mx.jk.locaweb.com.br"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://locaweb.com.br/ajuda/wiki/como-configurar-o-mx-exchange",
+        "https://locaweb.com.br/ajuda/wiki/como-configurar-o-mx-e-mail-locaweb"
+      ],
+      "note": "Standard and Exchange product values verified; not an exhaustive regional/product list."
+    },
+    {
+      "id": 82,
+      "name": "hostinger",
+      "file": "hostinger.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.hostinger.com",
+        "mx2.hostinger.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://hostinger.com/support/8671319-set-up-a-domain-for-hostinger-email-manually"
+      ],
+      "note": "Titan mail uses different infrastructure and must retain its own category."
+    },
+    {
+      "id": 83,
+      "name": "kinghost",
+      "file": "kinghost.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://king.host/wiki/artigo/apontar-e-mails-para-a-kinghost"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Do not infer guessed kinghost.com.br or unihost namespace from brand alone; full-label kinghost evidence is weak.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "king.host"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "kinghost"
+      ]
+    },
+    {
+      "id": 84,
+      "name": "dreamhost",
+      "file": "dreamhost.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.dreamhost.com",
+        "mx2.dreamhost.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://help.dreamhost.com/hc/en-us/articles/215035818-Locating-your-DreamHost-email-DNS-records"
+      ],
+      "note": "With filtering enabled it lists mx1.mailchannels.net and mx2.mailchannels.net; shared MailChannels cannot prove DreamHost backend, so omit these from DreamHost rule."
+    },
+    {
+      "id": 86,
+      "name": "terra",
+      "file": "terra.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.terra.com.br/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. No inbound MX or exact address alias shown; namespace clue only.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "terra.com.br"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 87,
+      "name": "uhserver(uol)",
+      "file": "uhserver(uol).txt",
+      "domains": [],
+      "mx_exact": [
+        "mx.uhserver.com",
+        "mx001.suite.uol",
+        "mx002.suite.uol",
+        "mx003.suite.uol",
+        "mx004.suite.uol"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://faq.uol.com.br/uolhost/content/como-apontar-um-dominio-externo-para-uol-host",
+        "https://faq.uol.com.br/uolhost/content/quais-sao-as-entradas-dns-necessarias-para-usar-e-mail-profissional-premium-e-e-mail-pro-em-conjunto"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. Use the exact hosts; outbound spf.whservidor.com is not receiving-MX evidence.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 88,
+      "name": "Spectrum(Charter)",
+      "file": "spectrum(charter).txt",
+      "domains": [
+        "spectrum.net",
+        "charter.net",
+        "cfl.rr.com"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://community.spectrum.net/discussion/176699/can-i-combine-multiple-spectrum-accounts"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. Only the cited exact legacy domains are established here; do not infer every rr.com child without further evidence.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 90,
+      "name": "UDomain",
+      "file": "udomain.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.udomain.com.hk/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. No receiving MX proven; do not invent udomain.net or other domains based on naming similarity. Optional whole-DNS-label brand heuristic is deliberately low confidence, not a vendor-documented MX endpoint; do not use arbitrary substrings.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "udomain.com.hk"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "udomain"
+      ]
+    },
+    {
+      "id": 92,
+      "name": "Combell",
+      "file": "combell.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx.mailprotect.be",
+        "mx.backup.mailprotect.be"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://combell.com/en/help/kb/what-is-our-standard-dns"
+      ],
+      "note": "Shared/resold infrastructure may identify Combell mail platform, not contracting reseller."
+    },
+    {
+      "id": 93,
+      "name": "bigpond",
+      "file": "bigpond.txt",
+      "domains": [
+        "bigpond.com",
+        "bigpond.net.au",
+        "telstra.com"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.telstra.com.au/support/email/email-phone-tablet"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. Exact address domains only; no generic telstra MX wildcard.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 95,
+      "name": "spamexperts",
+      "file": "spamexperts.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "mx.spamexperts.com",
+        "fallbackmx.spamexperts.eu",
+        "lastmx.spamexperts.net"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://documentation.n-able.com/spamexperts/userguide/email/Content/Integration/addons.htm"
+      ],
+      "note": "Custom branding/local-cloud MX won't be identifiable by these global hostnames."
+    },
+    {
+      "id": 96,
+      "name": "HornetSecurity(Antispam)",
+      "file": "HornetSecurity(Antispam).txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "hornetsecurity.com",
+        "antispameurope.com"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://www.hornetsecurity.com/en/onboarding-information/",
+        "https://support.hornetsecurity.com/hc/en-us/articles/360012192677-Required-SSL-TLS-Information-for-Business-Partners"
+      ],
+      "note": "Current North American page sends users to control panel for targets; no new regional guessed patterns."
+    },
+    {
+      "id": 97,
+      "name": "mailspamprotection",
+      "file": "mailspamprotection.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx10.antispam.mailspamprotection.com",
+        "mx20.antispam.mailspamprotection.com",
+        "mx30.antispam.mailspamprotection.com"
+      ],
+      "mx_suffixes": [],
+      "role": "Gateway",
+      "sources": [
+        "https://siteground.com/kb/manage-dns-records-site-tools"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. Only the explicitly documented antispam hosts are confirmed in the fetched page.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 98,
+      "name": "serverdata",
+      "file": "serverdata.txt",
+      "domains": [],
+      "mx_exact": [
+        "east.smtp.mx.o365.serverdata.net"
+      ],
+      "mx_suffixes": [],
+      "role": "Gateway",
+      "sources": [
+        "https://support.intermedia.com/app/articles/detail/a_id/14374/~/why-am-i-not-getting-emails%3F",
+        "https://support.intermedia.com/app/articles/detail/a_id/17539/kw/o365"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. Exact o365 target is gateway. Broad serverdata.net suffix is suspected fallback only; parser could alternatively validate a tightly constrained tenant host pattern.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "serverdata.net"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 99,
+      "name": "LCN",
+      "file": "LCN.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.lcn.com/email-hosting",
+        "https://www.lcn.com/support/articles/what-is-dns/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Namespace clue only; mx0/mx1.lcn.com not promoted as verified receiving targets from stale search snippets.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "lcn.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 101,
+      "name": "Telenet",
+      "file": "Telenet.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://telenet.be/business/nl/klantenservice/internet/e-mail/e-mail-instellen.html"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Client IMAP/POP/SMTP settings are not MX targets. Vendor-owned actual MX namespace may support only suspected attribution.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "telenet.be"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 102,
+      "name": "Atmail",
+      "file": "Atmail.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://atmail.com/wp-content/uploads/2021/03/atmail-cloud.pdf"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Only an uncertain identity/hostname hint. Self-hosted Atmail deployments without a brand hostname remain unidentifiable from DNS. No guessed atmailcloud.com target is promoted from search results.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "atmail.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "atmail"
+      ]
+    },
+    {
+      "id": 103,
+      "name": "SendGrid",
+      "file": "SendGrid.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx.sendgrid.net"
+      ],
+      "mx_suffixes": [],
+      "role": "InboundService",
+      "sources": [
+        "https://twilio.com/docs/sendgrid/for-developers/parsing-email/setting-up-the-inbound-parse-webhook"
+      ],
+      "note": "Inbound webhook processing, not IMAP mailbox hosting. Never infer receiving host from SendGrid sender-authentication SPF/DKIM."
+    },
+    {
+      "id": 104,
+      "name": "Forcepoint",
+      "file": "Forcepoint.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "in.mailcontrol.com"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://help.forcepoint.com/emailsec/en-us/on-prem/8.5.x/admin_guide/guid-d08eda86-a758-4c81-a36e-ab00db49d871.html",
+        "https://help.forcepoint.com/emailsec/en-us/cloud/getting_started/7e69317e-f777-44cd-80e4-b83699233d97.html"
+      ],
+      "note": "Do not classify outbound smarthost cluster.mailcontrol.com from SPF."
+    },
+    {
+      "id": 105,
+      "name": "AmazonAWS",
+      "file": "AmazonAWS.txt",
+      "domains": [],
+      "mx_exact": [
+        "inbound-smtp.us-east-1.amazonaws.com",
+        "inbound-smtp.us-east-2.amazonaws.com",
+        "inbound-smtp.us-west-1.amazonaws.com",
+        "inbound-smtp.us-west-2.amazonaws.com",
+        "inbound-smtp.af-south-1.amazonaws.com",
+        "inbound-smtp.ap-southeast-3.amazonaws.com",
+        "inbound-smtp.ap-south-1.amazonaws.com",
+        "inbound-smtp.ap-northeast-3.amazonaws.com",
+        "inbound-smtp.ap-northeast-2.amazonaws.com",
+        "inbound-smtp.ap-southeast-1.amazonaws.com",
+        "inbound-smtp.ap-southeast-2.amazonaws.com",
+        "inbound-smtp.ap-northeast-1.amazonaws.com",
+        "inbound-smtp.ca-central-1.amazonaws.com",
+        "inbound-smtp.eu-central-1.amazonaws.com",
+        "inbound-smtp.eu-west-1.amazonaws.com",
+        "inbound-smtp.eu-west-2.amazonaws.com",
+        "inbound-smtp.eu-south-1.amazonaws.com",
+        "inbound-smtp.eu-west-3.amazonaws.com",
+        "inbound-smtp.eu-north-1.amazonaws.com",
+        "inbound-smtp.il-central-1.amazonaws.com",
+        "inbound-smtp.me-south-1.amazonaws.com",
+        "inbound-smtp.sa-east-1.amazonaws.com"
+      ],
+      "mx_suffixes": [],
+      "role": "InboundService",
+      "sources": [
+        "https://docs.aws.amazon.com/general/latest/gr/ses.html",
+        "https://docs.aws.amazon.com/ses/latest/dg/receiving-email-mx-record.html"
+      ],
+      "note": "Do not use broad amazonaws.com/amazonses.com. Exclude feedback-smtp.<region>.amazonses.com bounce-MAIL-FROM MX and email-smtp sending endpoints. SES receiving is not IMAP; WorkMail distinct."
+    },
+    {
+      "id": 106,
+      "name": "Mailgun",
+      "file": "Mailgun.txt",
+      "domains": [],
+      "mx_exact": [
+        "mxa.mailgun.org",
+        "mxb.mailgun.org",
+        "mxa.eu.mailgun.org",
+        "mxb.eu.mailgun.org",
+        "mxa.au.mailgun.org",
+        "mxb.au.mailgun.org"
+      ],
+      "mx_suffixes": [],
+      "role": "InboundService",
+      "sources": [
+        "https://documentation.mailgun.com/docs/mailgun/api-reference/api-overview"
+      ],
+      "note": "Route/store/forward processing, not evidence of an end-user mailbox."
+    },
+    {
+      "id": 107,
+      "name": "iphmx",
+      "file": "iphmx.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "iphmx.com"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://docs.ces.cisco.com/docs/hostnames",
+        "https://docs.ces.cisco.com/docs/review-and-validate-mx-records"
+      ],
+      "note": "Gateway cannot determine downstream Google/Microsoft backend."
+    },
+    {
+      "id": 108,
+      "name": "communilink",
+      "file": "communilink.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.communilink.net/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. No shared receiving endpoint printed. Namespace-only fallback is suspected, not proof of a contracting reseller. Optional whole-DNS-label brand heuristic is deliberately low confidence, not a vendor-documented MX endpoint; do not use arbitrary substrings.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "communilink.net"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "communilink"
+      ]
+    },
+    {
+      "id": 109,
+      "name": "netcore",
+      "file": "netcore.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "InboundService",
+      "sources": [
+        "https://emaildocs.netcorecloud.com/docs/how-do-i-configure-my-domain-to-create-an-inbound-parse"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Exact target is panel-specific and not printed in the fetched page. Namespace-only low-confidence InboundService label; do not infer IMAP mailbox or match outbound SPF alone.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "netcorecloud.com",
+        "netcore.ai"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 110,
+      "name": "upcmail",
+      "file": "upcmail.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://ziggo.nl/klantenservice/e-mail/serverinstellingen"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Canonical exact upcmail.nl belongs to Ziggo row147; row110 should remain an alias/candidate, not compete with verified row147.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "upcmail.nl"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 111,
+      "name": "aweber",
+      "file": "aweber.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "InboundService",
+      "sources": [
+        "https://www.aweber.com/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. No receiving mailbox service established; never use outbound SPF alone to claim inbound hosting. Namespace on actual MX is weak inbound-platform attribution only.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "aweber.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "aweber"
+      ]
+    },
+    {
+      "id": 113,
+      "name": "hetemail",
+      "file": "hetemail.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx.hetemail.jp",
+        "mx-proxy501.heteml.jp",
+        "mx-proxy502.heteml.jp"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://support.heteml.jp/hc/ja/articles/360042150133-%E3%83%AC%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E8%A8%AD%E5%AE%9A-%E7%B7%A8%E9%9B%86-%E6%96%B9%E6%B3%95%E3%82%92%E6%95%99%E3%81%88%E3%81%A6"
+      ],
+      "note": "Do not use arbitrary heteml or hetemail brand substring."
+    },
+    {
+      "id": 114,
+      "name": "alpha-mail",
+      "file": "alpha-mail.txt",
+      "domains": [],
+      "mx_exact": [
+        "ampub01.alpha-mail.net",
+        "ampub02.alpha-mail.net",
+        "ampub03.alpha-mail.net",
+        "ampub04.alpha-mail.net"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://dw.alpha-prm.jp/support/server/pdf/amail_ikou.pdf"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. Legacy product values; qualify when actually observed as MX, not a guarantee these are provisioned for all new customers.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 115,
+      "name": "alpha-prm",
+      "file": "alpha-prm.txt",
+      "domains": [],
+      "mx_exact": [
+        "mxi.alpha-prm.jp",
+        "sgmmlp11-fen.alpha-prm.jp",
+        "sgmmlq11-fen.alpha-prm.jp"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://dw.alpha-prm.jp/support/server/pdf/amail_ikou.pdf"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. The latter two are inbound mailing-list processing, not proof of individual user mailboxes.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 116,
+      "name": "sakura",
+      "file": "sakura.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "sakura.ne.jp"
+      ],
+      "role": "MailboxHost",
+      "sources": [
+        "https://help.sakura.ad.jp/domain/2865"
+      ],
+      "note": "Matches Sakura-owned initial hosting domain, not arbitrary customer-domain mail servers. DNS nameservers dns.ne.jp are not receiving MX evidence."
+    },
+    {
+      "id": 117,
+      "name": "conoha",
+      "file": "conoha.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://support.conoha.jp/v/mail-migration"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Docs require the actual MX setting from the panel. Only a suspected platform match if returned MX uses this namespace; do not interpret every ConoHa-hosted domain as mail.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "conoha.io"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 118,
+      "name": "kagoya",
+      "file": "kagoya.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.kagoya.jp/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Brand/namespace evidence only, so suspected. kagoya.net targets are not promoted to confirmed from inaccessible DNS docs.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "kagoya.jp"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "kagoya"
+      ]
+    },
+    {
+      "id": 119,
+      "name": "nifty",
+      "file": "nifty.txt",
+      "domains": [
+        "nifty.com",
+        "mba.nifty.com"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://mail.nifty.com/info/manual/"
+      ],
+      "note": "Suggested email_domain_suffixes requires explicit model support; never reinterpret SMTP/IMAP client endpoint as inbound MX host.",
+      "email_domain_suffixes": [
+        "nifty.com"
+      ]
+    },
+    {
+      "id": 120,
+      "name": "lolipop",
+      "file": "lolipop.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://lolipop.jp/manual/mail/mail-set/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Those client endpoints are not themselves receiving MX evidence. Assign only suspected if the actual MX uses this provider namespace.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "lolipop.jp"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 121,
+      "name": "biglobe",
+      "file": "biglobe.txt",
+      "domains": [
+        "love.biglobe.ne.jp"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://email.biglobe.ne.jp/myadr/service.html"
+      ],
+      "note": "Page redirects to /myadr/. Do not generalize the old search-only memail.jp claim without a fetched current source.",
+      "email_domain_suffixes": [
+        "biglobe.ne.jp"
+      ]
+    },
+    {
+      "id": 122,
+      "name": "wadax",
+      "file": "wadax.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.wadax.ne.jp/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. No verified universal inbound host. Do not add wadax-sv.jp from search snippet alone.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "wadax.ne.jp"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 123,
+      "name": "secure.ne.jp",
+      "file": "secure.ne.jp.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "secure.ne.jp",
+        "secure.jp"
+      ],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.cpi.ad.jp/support/faq/4455/",
+        "https://cpi.ad.jp/archives/pdf/mail-transfer2026/mx.pdf"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. This identifies CPI mail infrastructure including security layers, not all customer reseller relationships.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 124,
+      "name": "xserver",
+      "file": "xserver.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.xserver.ne.jp/manual/man_domain_dns_setting.php",
+        "https://www.xserver.ne.jp/manual/man_server_folder.php"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Default documented MX is customer domain itself, so namespace detection is suspected fallback; SPF/NS alone cannot confirm mailbox hosting.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "xserver.jp",
+        "xsrv.jp"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 125,
+      "name": "cybermail",
+      "file": "cybermail.txt",
+      "domains": [],
+      "mx_exact": [
+        "mg.cybermail.jp"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://cloud-sup.cybersolutions.co.jp/hc/ja/articles/360039314431-%E4%BB%96%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%81%8B%E3%82%89SMTP%E9%80%81%E4%BF%A1%E3%81%99%E3%82%8B%E8%A8%AD%E5%AE%9A"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. Other example.cybermail.jp values shown as access/SMTP endpoints need only suspected confidence, not blanket confirmed inbound.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "cybermail.jp"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 126,
+      "name": "ymc.ne.jp",
+      "file": "ymc.ne.jp.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://support.gmocloud.com/faqimg/YMC_manual.pdf"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. DNS nameserver ownership is not an MX setup rule. Only suspected if actual returned MX uses ymc.ne.jp.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "ymc.ne.jp"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 127,
+      "name": "nifcloud",
+      "file": "nifcloud.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://pfs.nifcloud.com/spec/ess/smtp.htm"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. ESS source documents outbound sending only. Never use SPF alone as receiving proof; actual MX under this namespace is only suspected vendor infrastructure.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "nifcloud.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 128,
+      "name": "securemx",
+      "file": "securemx.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.iij.ad.jp/biz/smx/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. No public fetched exact receiving target. A whole MX DNS-label securemx is brand evidence only. Login portals could not be read.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "securemx"
+      ]
+    },
+    {
+      "id": 129,
+      "name": "gmoserver",
+      "file": "gmoserver.txt",
+      "domains": [],
+      "mx_exact": [
+        "list.gmoserver.jp"
+      ],
+      "mx_suffixes": [],
+      "role": "InboundService",
+      "sources": [
+        "https://help.onamae.com/answer/9044"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. Exact target is incoming mailing-list processing. Other mxNN/smtpNN.gmoserver.jp endpoints remain suspected, not confirmed.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "gmoserver.jp"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 131,
+      "name": "xaas3",
+      "file": "xaas3.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://mediweb.jp/help/myclinic/mail/mail-software"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Operator's client settings establish infrastructure identity; receiving MX was not explicitly documented, so suspected only.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "xaas3.jp"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 132,
+      "name": "deskwing",
+      "file": "deskwing.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.deskwing.net/guide/dnsrecord_setting/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Provider namespace returned as actual MX can be suspected, but do not hardcode mx.deskwing.net as confirmed from third-party lookups.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "deskwing.net"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 133,
+      "name": "ocn",
+      "file": "ocn.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://support.ntt.com/personal/purpose/detail/pid2990021006/"
+      ],
+      "note": "Requires email-domain suffix support. Existing mx_suffixes field is NOT interchangeable; pop/smtp/imap.ocn.ne.jp are client endpoints, not documented receiving MX here.",
+      "email_domain_suffixes": [
+        "ocn.ne.jp"
+      ]
+    },
+    {
+      "id": 134,
+      "name": "goope.jp",
+      "file": "goope_jp.txt",
+      "domains": [],
+      "mx_exact": [
+        "smtp.goope.jp"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://help.goope.jp/hc/ja/articles/16472557878419-%E3%81%8A%E5%90%8D%E5%89%8D-com%E3%81%A7%E5%8F%96%E5%BE%97%E3%81%97%E3%81%9F%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%81%AE%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95"
+      ],
+      "note": "Despite smtp prefix this host qualifies because the official table explicitly labels MX."
+    },
+    {
+      "id": 135,
+      "name": "Earthlink",
+      "file": "Earthlink.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://help.earthlink.net/portal/en/kb/articles/checking-your-email-online-with-earthlink-web-mail"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Search-only aliases are not verified full-page evidence. This candidate should remain suspected.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "earthlink.net",
+        "mindspring.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 136,
+      "name": "Interia",
+      "file": "Interia.txt",
+      "domains": [
+        "interia.pl",
+        "poczta.fm"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://firma.interia.pl/aktualnosci/poczta-interia-z-okraglym-jubileuszem"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. Other aliases were not enumerated in this fetched source; avoid guessing them.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 137,
+      "name": "Cytanet",
+      "file": "Cytanet.txt",
+      "domains": [
+        "cytanet.com.cy"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.cyta.com.cy/faq-cytanet-email/en"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. mail.cytanet.com.cy is documented as IMAP client server, not established as MX; do not copy it into mx_exact.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 138,
+      "name": "evolutionserver",
+      "file": "evolutionserver.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://evolutionmail.com"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. No fetched documentation for evolutionserver.net. Whole EvolutionServer MX label / observed evolutionmail.com namespace are brand-only suspected signals.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "evolutionmail.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "evolutionserver"
+      ]
+    },
+    {
+      "id": 139,
+      "name": "stackmail(20i)",
+      "file": "stackmail(20i).txt",
+      "domains": [],
+      "mx_exact": [
+        "mx.stackmail.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://docs.20i.com/email-hosting/mail-dns-records"
+      ],
+      "note": "Catalogue ID143 stackmail is duplicate; retain row but do not give it conflicting identical rules. Canonical ID139 suggested."
+    },
+    {
+      "id": 140,
+      "name": "infomaniak",
+      "file": "infomaniak.txt",
+      "domains": [],
+      "mx_exact": [
+        "mta-gw.infomaniak.ch"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://infomaniak.com/en/support/faq/1775/link-an-infomaniak-mail-service-to-an-external-service"
+      ],
+      "note": "Do not conflate SPF hosts with receiving MX."
+    },
+    {
+      "id": 141,
+      "name": "hostpoint",
+      "file": "hostpoint.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.mail.hostpoint.ch",
+        "mx2.mail.hostpoint.ch"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://support.hostpoint.ch/de/produkte/webhosting/erste-schritte/wie-wechsle-ich-zu-hostpoint"
+      ],
+      "note": "No mailbox existence guarantee."
+    },
+    {
+      "id": 143,
+      "name": "stackmail",
+      "file": "stackmail.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://docs.20i.com/email-hosting/mail-dns-records"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Duplicate of canonical ID139 stackmail(20i), not a distinct provider. Do not overwrite ID139 or create duplicate output; this row is an alias.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "stackmail.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 144,
+      "name": "ispgateway",
+      "file": "ispgateway.txt",
+      "domains": [],
+      "mx_exact": [
+        "mxlb.ispgateway.de",
+        "mxlbpu.ispgateway.de"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://df.eu/de/support/df-faq/e-mail/spf-sender-policy-framework/spf-pruefung"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. Other namespace hosts are client SMTP/IMAP or unspecified; suspected suffix only, not confirmed universal receiving.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "ispgateway.de"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 145,
+      "name": "turbo-smtp",
+      "file": "turbo-smtp.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "InboundService",
+      "sources": [
+        "https://www.turbo-smtp.com/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Sending relay is not mailbox hosting; SPF or sending client endpoints do not prove inbound provider.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "serversmtp.com",
+        "turbo-smtp.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "turbo-smtp"
+      ]
+    },
+    {
+      "id": 146,
+      "name": "coxbusiness",
+      "file": "coxbusiness.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://webmail.coxbusiness.com/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Coxmail.com ownership/MX not verified from the fetched official content; current migration to Everymail also limits attribution. No guessed coxmail MX rule.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "coxbusiness.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 147,
+      "name": "ziggo.nl",
+      "file": "ziggo.nl.txt",
+      "domains": [
+        "ziggo.nl",
+        "quicknet.nl",
+        "home.nl",
+        "casema.nl",
+        "upcmail.nl",
+        "chello.nl",
+        "a2000.nl"
+      ],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://ziggo.nl/klantenservice/e-mail/serverinstellingen"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. upcmail.nl also resembles legacy row110; use one canonical assignment to avoid duplicate output.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 148,
+      "name": "tigertech",
+      "file": "tigertech.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx.tigertech.net"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://support.tigertech.net/external-dns-mail"
+      ],
+      "note": "Do not treat customers.tigertech.net SPF/alias hosts as inbound MX evidence."
+    },
+    {
+      "id": 149,
+      "name": "matroutes",
+      "file": "matroutes.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "Gateway",
+      "sources": [
+        "https://documentation.n-able.com/mail-assure/userguide/email/Content/C_Domain%20Level/archive/configure-journaling-exch.htm",
+        "https://documentation.n-able.com/mail-assure/userguide/qsg/Content/faqs/ext-mail-delivery-probs.htm"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. The legacy row is spelled matroutes while the documented namespace is mtaroutes.com. This mapping and receiving-host attribution stay suspected. Documentation of journaling/outgoing services is not universal mailbox proof.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "mtaroutes.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 150,
+      "name": "mailinblack",
+      "file": "mailinblack.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "mailinblack.com"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://support.mailinblack.com/fr/articles/143207-online-comment-editer-les-parametres-dns-mx-d-un-domaine"
+      ],
+      "note": "Gateway only; no blanket inference from outbound SPF."
+    },
+    {
+      "id": 151,
+      "name": "daumoffice",
+      "file": "daumoffice.txt",
+      "domains": [],
+      "mx_exact": [
+        "aspmx.daum.net",
+        "alt.aspmx.daum.net"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://cs.daum.net/faq/service/43/category/13114/detail/24408"
+      ],
+      "note": "Separate from consumer DaumID36 exact daum.net/hanmail.net. No generic daum.net MX suffix needed."
+    },
+    {
+      "id": 153,
+      "name": "trendmicro",
+      "file": "trendmicro.txt",
+      "domains": [],
+      "mx_exact": [
+        "im.emailsecurity.trendmicro.com",
+        "prefilter.emailsecurity.trendmicro.eu"
+      ],
+      "mx_suffixes": [
+        "in.tmems-jp.trendmicro.com",
+        "in.tmes.trendmicro.com",
+        "im.emailsecurity.trendmicro.eu"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://success.trendmicro.com/ja-JP/solution/ka-0010589",
+        "https://success.trendmicro.com/en-US/solution/KA-0002846"
+      ],
+      "note": "HES EOL2024; these are TMEMS and IMSVA prefilter. Don't classify arbitrary trendmicro.com or outbound relay.* as mailbox hosting."
+    },
+    {
+      "id": 154,
+      "name": "hostedemail",
+      "file": "hostedemail.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "hostedemail.com"
+      ],
+      "role": "MailboxHost",
+      "sources": [
+        "https://support.opensrs.com/support/solutions/articles/201000063458-configuring-dns-for-opensrs-hosted-email"
+      ],
+      "note": "OpenSRS receiving platform, including reseller clusters; does not identify the contracting reseller."
+    },
+    {
+      "id": 155,
+      "name": "smarsh",
+      "file": "smarsh.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "InboundService",
+      "sources": [
+        "https://www.smarsh.com/customer-success/support/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Uncertain corporate/brand hint only; Smarsh includes archiving and compliance services. The inaccessible kb.smarshmail.com snippet is not treated as verified evidence for mx.smarshmail.com.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "smarsh.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "smarsh"
+      ]
+    },
+    {
+      "id": 156,
+      "name": "konsoleh(host-h.net)",
+      "file": "konsoleh(host-h.net).txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://xneelo.co.za/help-centre/email/email-domain-transfer"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Document's MX configuration uses mail.customer-domain. host-h.net is suspected infrastructure only if actually observed as MX, not proof all mail is hosted there.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "host-h.net"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 157,
+      "name": "retarus",
+      "file": "retarus.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "mail.eu.retarus.com"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://docs.retarus.com/seg/retarus-email-security-data-center-operations-cust"
+      ],
+      "note": "Only EU dedicated family supported by fetched evidence; do not guess all retarus.com subdomains."
+    },
+    {
+      "id": 158,
+      "name": "fortimailcloud",
+      "file": "fortimailcloud.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "fortimailcloud.com"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://community.fortinet.com/fortimail-26/technical-tip-fortimail-cloud-with-office-365-shows-error-550-domain-domain-com-is-not-a-protected-domain-148352"
+      ],
+      "note": "Only FortiMail Cloud shared infrastructure, not arbitrary on-prem FortiMail named fortimail.<customer>."
+    },
+    {
+      "id": 160,
+      "name": "email-power",
+      "file": "email-power.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://www.email-power.com/sys-nd/32.html"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. HTTPS request redirects to HTTP. Page confirms brand-owned namespaces and mail/gateway products, not exact receiving endpoints; suspected fallback only. Optional whole-DNS-label brand heuristic is deliberately low confidence, not a vendor-documented MX endpoint; do not use arbitrary substrings.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "email-power.cn",
+        "email-power.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "email-power"
+      ]
+    },
+    {
+      "id": 161,
+      "name": "feishu",
+      "file": "feishu.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.feishu.cn",
+        "mx2.feishu.cn",
+        "mx3.feishu.cn"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://feishu.cn/hc/zh-CN/articles/360049067888"
+      ],
+      "note": "Lark international onlarksuite.com SPF is not inbound MX evidence; do not conflate."
+    },
+    {
+      "id": 162,
+      "name": "dingtalk",
+      "file": "dingtalk.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://help.dingtalk.io/mail/link-an-existing-alibaba-cloud-mailbox"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. DingTalk can link external mailboxes. Shared Alibaba MX alone cannot prove DingTalk and must not override verified Aliyun classification. Optional whole-DNS-label brand heuristic is deliberately low confidence, not a vendor-documented MX endpoint; do not use arbitrary substrings.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "dingtalk.com"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "dingtalk"
+      ]
+    },
+    {
+      "id": 164,
+      "name": "hwmail",
+      "file": "hwmail.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.hwmail.com.cn",
+        "mx2.hwmail.com.cn"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://mail.hwmail.com.cn/help?_a=article_view&_m=articleview&article_id=830f8ae871d476e4e08785a85d4da097&category_id=044f972f81a3be258c2c35e8ae6ee6d8&lang=zh_CN"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. Do not equate this legacy HWmail category with Huawei Cloud KooMail ID174. The word Huawei in this help title identifies a domain registrar configuration example, not vendor identity.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 166,
+      "name": "chengmail",
+      "file": "chengmail.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx2.chengmail.cn",
+        "mail.chengmail.hk"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://mail.chengmail.cn/help?_a=article_view&_m=articleview&article_id=feb523e896246ca132d101843c736f28&category_id=469fbc6c6a8dd86ee57d30184f8d4674&lang=zh_TW"
+      ],
+      "note": "Documented conditions; any suspected_* fallback remains uncertain. mx1.chengmail.cn appears only as a CNAME login target in this document, not as an MX. Do not silently promote it to verified receiving.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": []
+    },
+    {
+      "id": 167,
+      "name": "capmail",
+      "file": "capmail.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://mail.capmail.cn/"
+      ],
+      "note": "Suspected assignment only; first-party identity does not confirm receiving infrastructure. Portal identity does not establish a shared receiving MX. Only provider-owned namespace is a suspected clue; do not classify every Coremail installation as Capmail. Optional whole-DNS-label brand heuristic is deliberately low confidence, not a vendor-documented MX endpoint; do not use arbitrary substrings.",
+      "suspected_domains": [],
+      "suspected_mx_suffixes": [
+        "capmail.cn"
+      ],
+      "suspected_mx_exact": [],
+      "suspected_mx_labels": [
+        "capmail"
+      ]
+    },
+    {
+      "id": 168,
+      "name": "fireeyecloud",
+      "file": "fireeyecloud.txt",
+      "domains": [],
+      "mx_exact": [],
+      "mx_suffixes": [
+        "us.email.fireeyecloud.com",
+        "emea.email.fireeyecloud.com",
+        "ap.email.fireeyecloud.com",
+        "ca.email.fireeyecloud.com",
+        "us.etp.fireeyegov.com"
+      ],
+      "role": "Gateway",
+      "sources": [
+        "https://docs.trellix.com/data-and-email/docs/configuring-inline-mode-2.md"
+      ],
+      "note": "Avoid email-out.fireeyecloud.com; no broad fireeyecloud.com catchall."
+    },
+    {
+      "id": 172,
+      "name": "Google Workspace",
+      "file": "google_workspace.txt",
+      "domains": [],
+      "mx_exact": [
+        "smtp.google.com",
+        "aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "alt3.aspmx.l.google.com",
+        "alt4.aspmx.l.google.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://support.google.com/a/answer/174125?hl=en"
+      ],
+      "note": "Current smtp.google.com documented by Google. Legacy ASPMX receiving targets retained from existing Google infrastructure support, narrowed to exact hosts."
+    },
+    {
+      "id": 173,
+      "name": "Tencent Exmail",
+      "file": "tencent_exmail.txt",
+      "domains": [],
+      "mx_exact": [
+        "mxbiz1.qq.com",
+        "mxbiz2.qq.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://open.work.weixin.qq.com/help2/pc/15333?person_id=1"
+      ],
+      "note": "New separate business bucket advisable: current QQ ID10 broad qq.com matches both QQ free and Exmail unless exact rules override."
+    },
+    {
+      "id": 174,
+      "name": "Huawei Cloud KooMail",
+      "file": "huawei_cloud_koomail.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.sparkspace.huaweicloud.com",
+        "mx2.sparkspace.huaweicloud.com"
+      ],
+      "mx_suffixes": [],
+      "role": "MailboxHost",
+      "sources": [
+        "https://support.huaweicloud.com/instg-koomail/zh-cn_topic_0000002170652248.html"
+      ],
+      "note": "Existing labelhwmail is ambiguous: mapID164 only if intended Huawei Cloud; otherwise add new explicit Huawei Cloud provider rather than assume HWmail equivalence."
+    },
+    {
+      "id": 175,
+      "name": "MailChannels Inbound",
+      "file": "mailchannels_inbound.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1.mailchannels.net",
+        "mx2.mailchannels.net"
+      ],
+      "mx_suffixes": [],
+      "role": "Gateway",
+      "sources": [
+        "https://docs.mailchannels.com/inbound/downstream-records"
+      ],
+      "note": "Shared inbound filtering gateway; does not prove DreamHost or any other backend host."
+    },
+    {
+      "id": 176,
+      "name": "Cloudflare Email Security",
+      "file": "cloudflare_email_security.txt",
+      "domains": [],
+      "mx_exact": [
+        "mxa.global.inbound.cf-emailsecurity.net",
+        "mxb.global.inbound.cf-emailsecurity.net"
+      ],
+      "mx_suffixes": [],
+      "role": "Gateway",
+      "sources": [
+        "https://developers.cloudflare.com/cloudflare-one/email-security/setup/pre-delivery-deployment/prerequisites/gsuite-email-security-mx"
+      ],
+      "note": "Documented global inbound gateway hosts only. Do not infer Google/Microsoft backend from the Cloudflare gateway."
+    },
+    {
+      "id": 177,
+      "name": "Jellyfish Email Protection",
+      "file": "jellyfish_email_protection.txt",
+      "domains": [],
+      "mx_exact": [
+        "mx1-hosting.jellyfish.systems",
+        "mx2-hosting.jellyfish.systems",
+        "mx3-hosting.jellyfish.systems"
+      ],
+      "mx_suffixes": [],
+      "role": "Gateway",
+      "sources": [
+        "https://namecheap.com/support/knowledgebase/article.aspx/10560/2216/how-to-configure-jellyfish-for-a-domain"
+      ],
+      "note": "Only documented shared-hosting inbound targets. Corporate mx1/mx2.jellyfish.systems not guessed from these records."
+    }
+  ]
+}
